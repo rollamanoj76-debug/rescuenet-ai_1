@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RescueNet AI</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="landing"><div class="wrap">
+<nav><div class="logo"><i>R</i>RescueNet AI</div>
+<div class="row"><button class="btn" id="th1">Theme</button><button class="btn" onclick="openAuth('login')">Log in</button><button class="btn p" onclick="openAuth('reg')">Register</button></div></nav>
+<section class="hero">
+<h1>Intelligent Emergency Response.<br><span>Faster Relief. Smarter Logistics.</span></h1>
+<p>An autonomous AI-powered emergency coordination platform that connects suppliers, responders, vehicles, and relief centres through collaborative intelligence.</p>
+<div class="row"><button class="btn p" onclick="launch()">Launch Command Centre</button><a class="btn" href="#platform">Explore Platform</a></div>
+</section>
+<div class="stats"><div class="card stat"><b>6</b>Specialised AI agents</div><div class="card stat"><b>5</b>Disaster types covered</div><div class="card stat"><b>5</b>Role-based access levels</div><div class="card stat"><b>Live</b>Simulated GPS tracking</div></div>
+<h2 id="platform">Multi-agent architecture</h2><p class="sub">Agents collaborate through a central orchestrator, with a rule-based fallback if AI services are unavailable.</p>
+<div class="grid" id="agentCards"></div>
+<h2>How it works</h2><p class="sub">From alert to delivery in four steps.</p>
+<div class="grid">
+<div class="card"><div class="num">1</div><h3>Detect</h3><p>Sentinel flags floods, quakes, cyclones and fires by severity.</p></div>
+<div class="card"><div class="num">2</div><h3>Plan</h3><p>Inventory and Demand agents match stock to predicted need.</p></div>
+<div class="card"><div class="num">3</div><h3>Route</h3><p>Routing finds the nearest free vehicle and shortest path.</p></div>
+<div class="card"><div class="num">4</div><h3>Track</h3><p>Dispatch monitors each delivery until it is confirmed.</p></div></div>
+<h2>Technology</h2>
+<div class="tags card"><span>React</span><span>TypeScript</span><span>FastAPI</span><span>LangGraph</span><span>PostgreSQL + PostGIS</span><span>WebSockets</span><span>Docker</span>
+<p style="margin-top:10px">This hosted demo runs entirely in your browser. The production stack above is the target architecture.</p></div>
+</div>
+<footer><div class="wrap">© 2026 RescueNet AI. Demo build with simulated data.</div></footer></div>
+
+<!-- AUTH -->
+<div class="modal" id="auth"><div class="card">
+<div class="tabs"><button class="btn on" id="tL">Login</button><button class="btn" id="tR">Register</button></div>
+<div id="nameBox" class="hide"><label>Full name</label><input id="aName" autocomplete="name"></div>
+<label>Email</label><input id="aMail" type="email" autocomplete="email">
+<label>Password</label><input id="aPw" type="password" autocomplete="current-password">
+<div id="roleBox" class="hide"><label>Role</label><select id="aRole"><option>Administrator</option><option>Emergency Manager</option><option>Logistics Coordinator</option><option>Supplier</option><option>Field Responder</option></select></div>
+<div class="err" id="aErr"></div>
+<div class="row" style="margin-top:10px"><button class="btn p" id="aGo">Continue</button><button class="btn" onclick="closeAuth()">Cancel</button></div>
+<p style="font-size:12px;color:var(--mu);margin:12px 0 0">Passwords are hashed (SHA-256) in your browser and kept in memory only. Demo login: demo@rescuenet.ai / Rescue#2026</p>
+</div></div>
+
+<!-- DASHBOARD -->
+<div id="dash" class="hide"><div class="wrap">
+<div class="dtop"><div class="logo"><i>R</i>Command Centre</div>
+<div class="row"><span class="pill" id="who"></span><button class="btn" id="th2">Theme</button><button class="btn" id="out">Log out</button></div></div>
+<div class="metrics" id="metrics"></div>
+<div class="dgrid">
+<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Live operations map</b>
+<div class="row"><button class="btn" id="newInc">+ New emergency</button><button class="btn p" id="runAg">Run agents</button></div></div>
+<svg class="map" id="map" viewBox="0 0 600 380"></svg>
+<div class="legend"><span>🔴 Emergency</span><span>🟦 Depot</span><span>🟢 Vehicle idle</span><span>🔵 Vehicle en route</span></div>
+<div class="toast" id="toast"></div></div>
+<div class="card"><b>Agent activity</b><div class="log" id="log" style="margin-top:8px"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><b>Relief orders</b><div class="tblw"><table><thead><tr><th>ID</th><th>Destination</th><th>Supply</th><th>Qty</th><th>Priority</th><th>Status</th><th>Vehicle</th></tr></thead><tbody id="orders"></tbody></table></div></div>
+</div></div>
+
+<script src="app.js"></script>
+</body>
+</html>
